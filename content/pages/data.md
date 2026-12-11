@@ -4,6 +4,12 @@ name: Software and Data
 
 # Software
 
+#### rvlrs
+
+We introduced an asymptotic profile log-likelihood (APLL) that can be approximated from rare variant
+burden test summary statistics. Instructions to install and use the Python package can be found 
+[here](https://nikhilmilind.dev/rvlrs/).
+
 #### CNV GDRC Paper
 
 We use rare variant burden tests to estimate monotonicity and trait buffering. Scripts to accomplish this can be found [here](https://zenodo.org/records/13864152).
