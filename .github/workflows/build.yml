@@ -16,11 +16,7 @@ concurrency:
 
 jobs:
 
-  deploy:
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
 
     runs-on: ubuntu-latest
 
@@ -37,7 +33,7 @@ jobs:
         with:
           environment-file: env.yaml
           activate-environment: academic
-          auto-activate-base: false
+          auto-activate: true
 
       - name: Test conda
         shell: bash -el {0}
@@ -50,13 +46,22 @@ jobs:
           cd ${{ github.workspace }}
           python engine.py render
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v6
-
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: 'output/'
+
+  deploy:
+
+    needs: build
+
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
           
       - name: Deploy to GitHub Pages
         id: deployment
